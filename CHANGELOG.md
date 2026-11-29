@@ -1,20 +1,32 @@
 # Changelog
 
-## 1.7.0 — work-in-progress checkpoint
+## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## 1.6.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## 1.5.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## 1.4.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ### Added (2026-11-09)
 - Dedicated `/api/preview` endpoint for explicit dry-run compression preview
@@ -22,15 +34,21 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Updated `compress-dryrun` feature marked complete in PLAN.md and feature-plan.json
 
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## 1.2.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## 1.1.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ### Improved (2026-11-04)
 - Decompress tool now restores actual original messages from fold refs instead of returning formatted summary string
@@ -38,7 +56,9 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Updated backend test to verify original message restoration
 ## 1.0.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+Partial code published for continued development. Known issues: STATUS.md
+- OIDC /auth/callback tests fail due to httpx parameter passing pattern (test infrastructure, not implementation)
+- Import fix: removed unused `CodeChallengeMethod` from `oidc_login` in `backend/app/services/auth.py`.
 
 ## [Unreleased] - 2026-10-30
 

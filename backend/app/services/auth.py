@@ -136,7 +136,6 @@ async def oidc_login(
     redirect_uri: str,
 ) -> Dict[str, Any]:
     """Login via OIDC authorization-code flow with PKCE."""
-    from authlib.integrations.oauth2.rfc6749.parameters import CodeChallengeMethod
     from authlib.jose import JsonWebKey
     from authlib.jose.rfc7519 import JsonWebToken
     from sqlalchemy.ext.asyncio import AsyncSession
