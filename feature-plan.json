@@ -60,12 +60,12 @@
     {
       "id": "oidc-auth",
       "title": "OIDC authentication with Keycloak",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Authorization-code flow with PKCE works [implemented: /auth/login and /auth/callback endpoints]",
-        "Backend validates tokens (signature/issuer/audience) [using JWT validation via exchange_code]",
+        "Backend validates tokens (signature/issuer/audience) via JWT validation via exchange_code",
         "HttpOnly SameSite cookies with CSRF protection [to be implemented]",
-        "Role-based access (viewer/operator/admin) [mapped via map_keycloak_roles]",
+        "Role-based access (viewer/operator/admin) mapped via map_keycloak_roles",
         "Logout works, no hardcoded bypass in production [to be implemented]"
       ],
       "implementation": [

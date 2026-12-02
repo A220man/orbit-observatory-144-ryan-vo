@@ -333,7 +333,7 @@ async def test_oidc_callback_success(client, test_user):
             "email": test_user.email,
         }
         
-        response = await client.get("/api/auth/callback", code="auth_code_123", state="state_xyz")
+        response = await client.get("/api/auth/callback?code=auth_code_123&state=state_xyz")
         assert response.status_code == 200
         data = response.json()
         assert data["success"] == True
@@ -354,7 +354,7 @@ async def test_oidc_callback_failure(client):
             "error": "invalid_code",
         }
         
-        response = await client.get("/api/auth/callback", code="bad_code", state="state_xyz")
+        response = await client.get("/api/auth/callback?code=bad_code&state=state_xyz")
         assert response.status_code == 400
         data = response.json()
         assert data["detail"] == "invalid_code"
