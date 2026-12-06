@@ -55,13 +55,17 @@ Tests: `backend/tests/test_main.py - OIDC callback and login tests to be added`
 
 ### trae-interception — TRAE Code native compression interception
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Detects TraeCode auto-compact trigger requests
 - Rewrites/removes native compression system prompt
 - Routes through ACP compress tool
 - Configurable traeCompact flag
+
+Implementation: `backend/app/api/compression.py - /api/trae/intercept endpoint`
+
+Tests: `backend/tests/test_main.py::test_trae_intercept_auto_compact_trigger`
 
 ### graceful-degrade — Graceful degradation on sustained fold-coverage loss
 
