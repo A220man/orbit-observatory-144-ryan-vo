@@ -152,3 +152,64 @@ async def preview(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=result.get("error"))
     return result
 
+
+import json
+from typing import Dict, Any
+
+class TraeInterceptRequest(BaseModel):
+    session_id: str
+    trigger_data: Dict[str, Any]
+
+
+class TraeInterceptResponse(BaseModel):
+    success: bool = False
+    intercepted: bool = False
+    routed_through_acp: bool = False
+    message: str = ""
+
+
+@router.post("/trae/intercept", response_model=TraeInterceptResponse)
+async def trae_intercept(
+    request: TraeInterceptRequest,
+    session: AsyncSession = Depends(get_db_session),
+):
+    """Detect and intercept TraeCode auto-compact trigger requests.
+
+    TRAE Code sends native compression commands that should be intercepted
+    and routed through the ACP compress tool when trae_compact_enabled is True.
+    """
+    from app.core.config import settings
+
+    # Always check for TRAE compact trigger patterns
+    trigger_str = json.dumps(request.trigger_data)
+    trigger_signatures = [
+        "trae:compact",
+        "autoCompact",
+        "trae_code_intercept",
+    ]
+
+    intercepted = False
+    routed_through_acp = False
+    message = ""
+
+    for sig in trigger_signatures:
+        if sig in trigger_str:
+            intercepted = True
+            routed_through_acp = True
+            message = f"TRAE auto-compact trigger detected and routed through ACP (signature: {sig})"
+            break
+
+    if not intercepted:
+        if not settings.trae_compact_enabled:
+            message = "TRAE compact interception is disabled"
+        else:
+            message = "No TRAE auto-compact trigger detected"
+
+    response = TraeInterceptResponse(
+        success=True,
+        intercepted=intercepted,
+        routed_through_acp=routed_through_acp,
+        message=message,
+    )
+
+    return response

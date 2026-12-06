@@ -80,15 +80,19 @@
     {
       "id": "trae-interception",
       "title": "TRAE Code native compression interception",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Detects TraeCode auto-compact trigger requests",
         "Rewrites/removes native compression system prompt",
         "Routes through ACP compress tool",
         "Configurable traeCompact flag"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/api/compression.py - /api/trae/intercept endpoint"
+      ],
+      "tests": [
+        "backend/tests/test_main.py::test_trae_intercept_auto_compact_trigger"
+      ]
     },
     {
       "id": "graceful-degrade",

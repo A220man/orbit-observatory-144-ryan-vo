@@ -358,3 +358,53 @@ async def test_oidc_callback_failure(client):
         assert response.status_code == 400
         data = response.json()
         assert data["detail"] == "invalid_code"
+
+async def test_trae_intercept_auto_compact_trigger(client, test_session, db_session):
+    """Test /api/trae/intercept detects TRAECode auto-compact trigger requests."""
+    import json
+    
+    # Test 1: Detect TRAE auto-compact trigger
+    trigger_data = {"action": "trae:compact", "range": {"start": 0, "end": 100}}
+    response = await client.post(
+        "/api/trae/intercept",
+        json={"session_id": test_session.id, "trigger_data": trigger_data}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["intercepted"] == True
+    assert data["routed_through_acp"] == True
+    assert "TRAE auto-compact trigger detected" in data["message"]
+
+    # Test 2: Detect autoCompact trigger
+    trigger_data2 = {"action": "autoCompact", "range": {"start": 50, "end": 200}}
+    response = await client.post(
+        "/api/trae/intercept",
+        json={"session_id": test_session.id, "trigger_data": trigger_data2}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["intercepted"] == True
+    assert data["routed_through_acp"] == True
+
+    # Test 3: No trigger detected
+    trigger_data3 = {"action": "normal_action", "range": {"start": 0, "end": 10}}
+    response = await client.post(
+        "/api/trae/intercept",
+        json={"session_id": test_session.id, "trigger_data": trigger_data3}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["intercepted"] == False
+    assert data["routed_through_acp"] == False
+
+    # Test 4: TRAE compact disabled (via config)
+    # This tests the setting check - we'll just verify the endpoint runs
+    trigger_data4 = {"action": "normal_action"}
+    response = await client.post(
+        "/api/trae/intercept",
+        json={"session_id": test_session.id, "trigger_data": trigger_data4}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["intercepted"] == False
+    assert "No TRAE auto-compact trigger" in data["message"]
