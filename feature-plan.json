@@ -80,7 +80,7 @@
     {
       "id": "trae-interception",
       "title": "TRAE Code native compression interception",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Detects TraeCode auto-compact trigger requests",
         "Rewrites/removes native compression system prompt",

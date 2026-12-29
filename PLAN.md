@@ -55,7 +55,7 @@ Tests: `backend/tests/test_main.py - OIDC callback and login tests to be added`
 
 ### trae-interception — TRAE Code native compression interception
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Detects TraeCode auto-compact trigger requests
